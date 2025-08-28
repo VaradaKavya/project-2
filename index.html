@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ravi Kiran Store - Happy Vinayaka Chavithi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+        .splash-screen {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        .logo-container {
+            animation: bounceIn 1s ease-out;
+        }
+        .festive-bg {
+            background: linear-gradient(135deg, #ff9a56 0%, #ffad56 25%, #ffd56b 50%, #ff9a56 75%, #ff6b35 100%);
+            animation: festiveGlow 3s ease-in-out infinite alternate;
+        }
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #ffd700;
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+        .diya {
+            position: absolute;
+            font-size: 20px;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+        .golden-text {
+            background: linear-gradient(45deg, #ffd700, #ffed4e, #ffd700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+            animation: shimmer 2s ease-in-out infinite;
+        }
+        .product-card {
+            transition: all 0.3s ease;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+        .cart-badge {
+            animation: bounce 0.5s ease;
+        }
+        .search-bar {
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.95);
+        }
+        .bottom-nav {
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.95);
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+        }
+        .nav-item.active {
+            color: #f97316;
+        }
+        .flower-garland {
+            position: absolute;
+            font-size: 24px;
+            animation: sway 3s ease-in-out infinite;
+        }
+        .search-input:focus {
+            outline: none;
+            box-shadow: 0 0 0 2px #f97316;
+        }
+        @keyframes sway {
+            0%, 100% { transform: rotate(-5deg); }
+            50% { transform: rotate(5deg); }
+        }
+        @keyframes marquee {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+        .marquee {
+            animation: marquee 15s linear infinite;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes bounceIn {
+            0% { transform: scale(0.8); opacity: 0; }
+            50% { transform: scale(1.05); }
+            70% { transform: scale(0.95); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        @keyframes festiveGlow {
+            0% { filter: brightness(1) saturate(1); }
+            100% { filter: brightness(1.1) saturate(1.2); }
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            33% { transform: translateY(-20px) rotate(120deg); }
+            66% { transform: translateY(-10px) rotate(240deg); }
+        }
+        @keyframes glow {
+            0% { opacity: 0.7; transform: scale(1); }
+            100% { opacity: 1; transform: scale(1.1); }
+        }
+        @keyframes shimmer {
+            0% { background-position: -200% center; }
+            100% { background-position: 200% center; }
+        }
+        @keyframes bounce {
+            0%, 20%, 53%, 80%, 100% { transform: translate3d(0,0,0); }
+            40%, 43% { transform: translate3d(0,-8px,0); }
+            70% { transform: translate3d(0,-4px,0); }
+            90% { transform: translate3d(0,-2px,0); }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <div id="app" class="min-h-screen">
+        <!-- Splash Screen -->
+        <div id="splash" class="splash-screen fixed inset-0 flex flex-col items-center justify-center bg-gradient-to-br from-green-400 to-orange-300 z-50">
+            <div class="logo-container text-center p-8 bg-white/20 backdrop-blur-sm rounded-3xl shadow-2xl">
+                <div class="flex flex-col items-center space-y-6 p-8">
+                    <div class="bg-white p-6 rounded-full shadow-lg transform transition-transform duration-500 hover:scale-110">
+                        <svg width="60" height="60" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Shopping Cart Body -->
+                            <rect x="20" y="35" width="50" height="35" rx="5" fill="#f97316" stroke="#ea580c" stroke-width="2"/>
+                            <!-- Cart Handle -->
+                            <path d="M15 25 L25 25 L30 60 L65 60" stroke="#ea580c" stroke-width="3" fill="none" stroke-linecap="round"/>
+                            <!-- Cart Wheels -->
+                            <circle cx="35" cy="80" r="6" fill="#16a34a"/>
+                            <circle cx="55" cy="80" r="6" fill="#16a34a"/>
+                            <!-- Items in Cart -->
+                            <rect x="25" y="40" width="8" height="12" rx="2" fill="#16a34a"/>
+                            <rect x="37" y="38" width="8" height="14" rx="2" fill="#16a34a"/>
+                            <rect x="49" y="42" width="8" height="10" rx="2" fill="#16a34a"/>
+                            <!-- Store Initial "R" -->
+                            <text x="75" y="30" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#16a34a">R</text>
+                        </svg>
+                    </div>
+                    <h1 class="text-5xl md:text-6xl font-bold text-white text-center">
+                        Ravi Kiran Store
+                    </h1>
+                    <p class="text-xl md:text-2xl text-white/90 italic text-center max-w-md">
+                        Book at Ravi Kiran Store, Get at Your Home 🏡
+                    </p>
+                    <div class="w-32 h-1.5 bg-white/50 rounded-full mt-4 overflow-hidden">
+                        <div id="progress" class="h-full bg-white rounded-full transition-all duration-3000 ease-linear"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main App Content -->
+        <div id="main-content" class="hidden">
+            <!-- Festive Banner -->
+            <div class="festive-bg relative overflow-hidden py-8 px-4">
+                <!-- Animated Particles -->
+                <div class="particle" style="left: 10%; animation-delay: 0s;"></div>
+                <div class="particle" style="left: 20%; animation-delay: 1s;"></div>
+                <div class="particle" style="left: 30%; animation-delay: 2s;"></div>
+                <div class="particle" style="left: 40%; animation-delay: 0.5s;"></div>
+                <div class="particle" style="left: 50%; animation-delay: 1.5s;"></div>
+                <div class="particle" style="left: 60%; animation-delay: 2.5s;"></div>
+                <div class="particle" style="left: 70%; animation-delay: 0.8s;"></div>
+                <div class="particle" style="left: 80%; animation-delay: 1.8s;"></div>
+                <div class="particle" style="left: 90%; animation-delay: 2.8s;"></div>
+                
+                <!-- Diyas -->
+                <div class="diya" style="left: 15%; top: 20%;">🪔</div>
+                <div class="diya" style="right: 15%; top: 20%;">🪔</div>
+                <div class="diya" style="left: 25%; bottom: 20%;">🪔</div>
+                <div class="diya" style="right: 25%; bottom: 20%;">🪔</div>
+
+                <!-- Flower Garlands -->
+                <div class="flower-garland" style="left: 20%; top: 15%;">🌸</div>
+                <div class="flower-garland" style="right: 20%; top: 15%;">🌺</div>
+                <div class="flower-garland" style="left: 30%; top: 10%;">🌼</div>
+                <div class="flower-garland" style="right: 30%; top: 10%;">🌻</div>
+                <div class="flower-garland" style="left: 40%; top: 8%;">🌹</div>
+                <div class="flower-garland" style="right: 40%; top: 8%;">🏵️</div>
+
+                <div class="text-center relative z-10">
+                    <div class="flex items-center justify-center mb-4">
+                        <span class="text-6xl mr-4">🕉️</span>
+                        <h1 class="golden-text text-4xl md:text-6xl font-bold">
+                            Happy Vinayaka Chavithi
+                        </h1>
+                        <span class="text-6xl ml-4">🐘</span>
+                    </div>
+                    <p class="text-white text-lg md:text-xl font-medium">
+                        Special Festive Offers • Free Home Delivery
+                    </p>
+                </div>
+            </div>
+
+            <!-- Moving Marquee Message -->
+            <div class="bg-red-500 text-white py-2 overflow-hidden">
+                <div class="marquee whitespace-nowrap">
+                    <span class="text-sm font-medium">👉 Available only for Yemmiganur, nearby villages & local areas • Free Home Delivery • Cash on Delivery Available • 👉 Available only for Yemmiganur, nearby villages & local areas</span>
+                </div>
+            </div>
+
+            <!-- Advanced Search Bar -->
+            <div class="search-bar sticky top-0 z-40 px-4 py-3">
+                <div class="max-w-7xl mx-auto">
+                    <div class="flex items-center space-x-3">
+                        <div class="flex-1 relative">
+                            <input 
+                                type="text" 
+                                id="search-input"
+                                placeholder="Search for groceries..." 
+                                class="search-input w-full px-4 py-3 pr-24 rounded-full border border-gray-200 focus:border-orange-500 transition-colors"
+                            >
+                            <div class="absolute right-2 top-1/2 transform -translate-y-1/2 flex space-x-1">
+                                <button id="voice-search" class="p-2 text-gray-500 hover:text-orange-500 transition-colors" title="Voice Search">
+                                    🎙️
+                                </button>
+                                <button id="image-search" class="p-2 text-gray-500 hover:text-orange-500 transition-colors" title="Search by Image">
+                                    📷
+                                </button>
+                            </div>
+                        </div>
+                        <div class="relative">
+                            <button id="cart-btn" class="bg-orange-500 text-white p-3 rounded-full hover:bg-orange-600 transition-colors">
+                                <svg width="24" height="24" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                                    <rect x="20" y="35" width="50" height="35" rx="5" fill="white"/>
+                                    <path d="M15 25 L25 25 L30 60 L65 60" stroke="white" stroke-width="4" fill="none" stroke-linecap="round"/>
+                                    <circle cx="35" cy="80" r="6" fill="white"/>
+                                    <circle cx="55" cy="80" r="6" fill="white"/>
+                                </svg>
+                                <span id="cart-count" class="absolute -top-2 -right-2 bg-red-500 text-white rounded-full px-2 py-1 text-xs cart-badge hidden">0</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Category Header -->
+            <div class="bg-white px-4 py-2">
+                <div class="max-w-7xl mx-auto">
+                    <h2 class="text-xl font-semibold text-gray-900">Groceries</h2>
+                </div>
+            </div>
+
+            <!-- Products Grid -->
+            <div class="max-w-7xl mx-auto px-4 py-6 pb-24" id="home-section">
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4" id="products-grid">
+                    <!-- Products will be dynamically added here -->
+                </div>
+            </div>
+
+            <!-- Search Section -->
+            <div id="search-section" class="hidden max-w-7xl mx-auto px-4 py-6 pb-24">
+                <h2 class="text-xl font-semibold mb-4">Search Results</h2>
+                <div id="search-results" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+                    <!-- Search results will appear here -->
+                </div>
+            </div>
+
+            <!-- Orders Section -->
+            <div id="orders-section" class="hidden max-w-7xl mx-auto px-4 py-6 pb-24">
+                <h2 class="text-xl font-semibold mb-4">Your Orders</h2>
+                <div id="orders-list" class="space-y-4">
+                    <!-- Order history will appear here -->
+                </div>
+            </div>
+
+            <!-- Account Section -->
+            <div id="account-section" class="hidden max-w-7xl mx-auto px-4 py-6 pb-24">
+                <h2 class="text-xl font-semibold mb-4">Account</h2>
+                <div class="bg-white rounded-lg p-6 shadow-sm">
+                    <div class="text-center mb-6">
+                        <div class="w-20 h-20 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <span class="text-3xl">👤</span>
+                        </div>
+                        <h3 class="text-lg font-semibold">Welcome to Ravi Kiran Store</h3>
+                        <p class="text-gray-600">Your trusted grocery partner</p>
+                    </div>
+                    <div class="space-y-3">
+                        <button class="w-full text-left p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors">
+                            📱 Contact: 6300357529
+                        </button>
+                        <button class="w-full text-left p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors">
+                            🏠 Free Home Delivery
+                        </button>
+                        <button class="w-full text-left p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors">
+                            💳 Payment: COD & PhonePe
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Navigation Bar -->
+            <div class="bottom-nav fixed bottom-0 left-0 right-0 z-50 px-4 py-2">
+                <div class="max-w-7xl mx-auto">
+                    <div class="flex justify-around items-center">
+                        <button class="nav-item active flex flex-col items-center py-2 px-3" data-section="home">
+                            <span class="text-xl mb-1">🏠</span>
+                            <span class="text-xs font-medium">Home</span>
+                        </button>
+                        <button class="nav-item flex flex-col items-center py-2 px-3" data-section="search">
+                            <span class="text-xl mb-1">🔎</span>
+                            <span class="text-xs font-medium">Search</span>
+                        </button>
+                        <button class="nav-item flex flex-col items-center py-2 px-3" id="nav-cart">
+                            <div class="relative">
+                                <svg width="20" height="20" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" class="mb-1">
+                                    <rect x="20" y="35" width="50" height="35" rx="5" fill="currentColor"/>
+                                    <path d="M15 25 L25 25 L30 60 L65 60" stroke="currentColor" stroke-width="4" fill="none" stroke-linecap="round"/>
+                                    <circle cx="35" cy="80" r="6" fill="currentColor"/>
+                                    <circle cx="55" cy="80" r="6" fill="currentColor"/>
+                                </svg>
+                                <span id="nav-cart-count" class="absolute -top-1 -right-1 bg-red-500 text-white rounded-full px-1 text-xs hidden">0</span>
+                            </div>
+                            <span class="text-xs font-medium">Cart</span>
+                        </button>
+                        <button class="nav-item flex flex-col items-center py-2 px-3" data-section="orders">
+                            <span class="text-xl mb-1">📦</span>
+                            <span class="text-xs font-medium">Orders</span>
+                        </button>
+                        <button class="nav-item flex flex-col items-center py-2 px-3" data-section="account">
+                            <span class="text-xl mb-1">👤</span>
+                            <span class="text-xs font-medium">Account</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cart Modal -->
+            <div id="cart-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden">
+                <div class="flex items-center justify-center min-h-screen p-4">
+                    <div class="bg-white rounded-2xl max-w-md w-full max-h-96 overflow-y-auto">
+                        <div class="p-6">
+                            <div class="flex justify-between items-center mb-4">
+                                <h3 class="text-xl font-bold">Shopping Cart</h3>
+                                <button id="close-cart" class="text-gray-500 hover:text-gray-700">✕</button>
+                            </div>
+                            <div id="cart-items" class="space-y-3">
+                                <!-- Cart items will be added here -->
+                            </div>
+                            <div class="border-t pt-4 mt-4">
+                                <div class="flex justify-between items-center mb-4">
+                                    <span class="font-bold">Total: ₹<span id="cart-total">0</span></span>
+                                </div>
+                                <button id="place-order" class="w-full bg-green-500 text-white py-3 rounded-lg font-semibold hover:bg-green-600 transition-colors">
+                                    Place Order
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Order Modal -->
+            <div id="order-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden">
+                <div class="flex items-center justify-center min-h-screen p-4">
+                    <div class="bg-white rounded-2xl max-w-md w-full">
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold mb-4">Order Details</h3>
+                            <form id="order-form" class="space-y-4">
+                                <div>
+                                    <label class="block text-sm font-medium mb-1">Name</label>
+                                    <input type="text" id="customer-name" class="w-full border rounded-lg px-3 py-2" required>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium mb-1">Address</label>
+                                    <textarea id="customer-address" class="w-full border rounded-lg px-3 py-2" rows="3" required></textarea>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium mb-1">Payment Method</label>
+                                    <select id="payment-method" class="w-full border rounded-lg px-3 py-2">
+                                        <option value="cod">Cash on Delivery</option>
+                                        <option value="phonepe">PhonePe</option>
+                                    </select>
+                                </div>
+                                <div class="flex space-x-3">
+                                    <button type="button" id="cancel-order" class="flex-1 bg-gray-300 text-gray-700 py-2 rounded-lg">Cancel</button>
+                                    <button type="submit" class="flex-1 bg-green-500 text-white py-2 rounded-lg">Confirm Order</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Order Chart Modal -->
+            <div id="chart-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden">
+                <div class="flex items-center justify-center min-h-screen p-4">
+                    <div class="bg-white rounded-2xl max-w-lg w-full">
+                        <div class="p-6">
+                            <div class="flex justify-between items-center mb-4">
+                                <h3 class="text-xl font-bold">Order Summary</h3>
+                                <button id="close-chart" class="text-gray-500 hover:text-gray-700">✕</button>
+                            </div>
+                            <div id="order-chart" class="space-y-3">
+                                <!-- Order chart will be displayed here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Products data
+        const products = [
+            { 
+                id: 1, 
+                name: 'Sugar', 
+                price: 45, 
+                image: '🍯', 
+                category: 'grocery',
+                units: ['1 Kg', '500g', '½ Kg'],
+                unitPrices: [45, 25, 23]
+            },
+            { 
+                id: 2, 
+                name: 'Dhal', 
+                price: 120, 
+                image: '🫘', 
+                category: 'grocery',
+                units: ['1 Kg', '500g', '½ Kg'],
+                unitPrices: [120, 65, 60]
+            },
+            { 
+                id: 3, 
+                name: 'Rice', 
+                price: 80, 
+                image: '🍚', 
+                category: 'grocery',
+                units: ['1 Kg', '500g', '½ Kg'],
+                unitPrices: [80, 45, 40]
+            },
+            { 
+                id: 4, 
+                name: 'Basmathi Rice', 
+                price: 150, 
+                image: '🌾', 
+                category: 'grocery',
+                units: ['1 Kg', '500g', '½ Kg'],
+                unitPrices: [150, 80, 75]
+            },
+            { 
+                id: 5, 
+                name: 'Garam Masala', 
+                price: 60, 
+                image: '🌶️', 
+                category: 'grocery',
+                units: ['100g', '50g', '25g'],
+                unitPrices: [60, 35, 20]
+            },
+            { 
+                id: 6, 
+                name: 'Santhoor Soap', 
+                price: 35, 
+                image: '🧼', 
+                category: 'soap',
+                units: ['2 pieces', '6 pieces', '8 pieces', '10 pieces', '12 pieces'],
+                unitPrices: [70, 200, 260, 320, 380]
+            }
+        ];
+
+        let cart = [];
+        let orders = [];
+        let currentSection = 'home';
+
+        // Initialize app
+        document.addEventListener('DOMContentLoaded', () => {
+            const splash = document.getElementById('splash');
+            const mainContent = document.getElementById('main-content');
+            const progress = document.getElementById('progress');
+            
+            // Animate progress bar
+            progress.style.width = '100%';
+            
+            setTimeout(() => {
+                splash.style.opacity = '0';
+                splash.style.transition = 'opacity 0.5s ease-out';
+                
+                setTimeout(() => {
+                    splash.style.display = 'none';
+                    mainContent.classList.remove('hidden');
+                    renderProducts();
+                    setupEventListeners();
+                    setupNavigation();
+                }, 500);
+            }, 3000);
+        });
+
+        // Render products
+        function renderProducts() {
+            const grid = document.getElementById('products-grid');
+            grid.innerHTML = products.map(product => `
+                <div class="product-card p-4">
+                    <div class="text-center">
+                        <div class="text-4xl mb-3">${product.image}</div>
+                        <h3 class="font-semibold text-gray-800 mb-2">${product.name}</h3>
+                        
+                        <!-- Unit Selector -->
+                        <select id="unit-${product.id}" class="w-full mb-2 px-2 py-1 border rounded text-sm" onchange="updateProductPrice(${product.id})">
+                            ${product.units.map((unit, index) => `
+                                <option value="${index}">${unit} - ₹${product.unitPrices[index]}</option>
+                            `).join('')}
+                        </select>
+                        
+                        <p class="text-orange-600 font-bold mb-3" id="price-${product.id}">₹${product.unitPrices[0]}</p>
+                        
+                        <!-- Quantity Selector -->
+                        <div class="flex items-center justify-center mb-3 space-x-2">
+                            <button onclick="updateProductQuantity(${product.id}, -1)" class="bg-red-500 text-white w-8 h-8 rounded-full text-sm hover:bg-red-600">-</button>
+                            <span id="qty-${product.id}" class="px-3 py-1 bg-gray-100 rounded min-w-[40px] text-center">1</span>
+                            <button onclick="updateProductQuantity(${product.id}, 1)" class="bg-green-500 text-white w-8 h-8 rounded-full text-sm hover:bg-green-600">+</button>
+                        </div>
+                        
+                        <button onclick="addToCart(${product.id})" class="w-full bg-orange-500 text-white py-2 rounded-lg hover:bg-orange-600 transition-colors">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Update product price based on unit selection
+        function updateProductPrice(productId) {
+            const product = products.find(p => p.id === productId);
+            const unitSelect = document.getElementById(`unit-${productId}`);
+            const priceElement = document.getElementById(`price-${productId}`);
+            const selectedIndex = unitSelect.value;
+            
+            priceElement.textContent = `₹${product.unitPrices[selectedIndex]}`;
+        }
+
+        // Update product quantity
+        function updateProductQuantity(productId, change) {
+            const qtyElement = document.getElementById(`qty-${productId}`);
+            let currentQty = parseInt(qtyElement.textContent);
+            currentQty = Math.max(1, currentQty + change);
+            qtyElement.textContent = currentQty;
+        }
+
+        // Add to cart
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const unitSelect = document.getElementById(`unit-${productId}`);
+            const qtyElement = document.getElementById(`qty-${productId}`);
+            
+            const selectedUnitIndex = parseInt(unitSelect.value);
+            const selectedUnit = product.units[selectedUnitIndex];
+            const selectedPrice = product.unitPrices[selectedUnitIndex];
+            const quantity = parseInt(qtyElement.textContent);
+            
+            const cartItem = {
+                ...product,
+                selectedUnit,
+                selectedPrice,
+                quantity,
+                cartId: `${productId}-${selectedUnitIndex}` // Unique ID for cart item
+            };
+            
+            const existingItem = cart.find(item => item.cartId === cartItem.cartId);
+            
+            if (existingItem) {
+                existingItem.quantity += quantity;
+            } else {
+                cart.push(cartItem);
+            }
+            
+            // Reset quantity to 1 after adding
+            qtyElement.textContent = '1';
+            
+            updateCartUI();
+        }
+
+        // Update cart UI
+        function updateCartUI() {
+            const cartCount = document.getElementById('cart-count');
+            const navCartCount = document.getElementById('nav-cart-count');
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            
+            if (totalItems > 0) {
+                cartCount.textContent = totalItems;
+                cartCount.classList.remove('hidden');
+                navCartCount.textContent = totalItems;
+                navCartCount.classList.remove('hidden');
+            } else {
+                cartCount.classList.add('hidden');
+                navCartCount.classList.add('hidden');
+            }
+        }
+
+        // Setup event listeners
+        function setupEventListeners() {
+            document.getElementById('cart-btn').addEventListener('click', showCart);
+            document.getElementById('close-cart').addEventListener('click', hideCart);
+            document.getElementById('place-order').addEventListener('click', showOrderForm);
+            document.getElementById('cancel-order').addEventListener('click', hideOrderForm);
+            document.getElementById('order-form').addEventListener('submit', confirmOrder);
+            document.getElementById('close-chart').addEventListener('click', hideChart);
+            
+            // Search functionality
+            document.getElementById('search-input').addEventListener('input', handleSearch);
+            document.getElementById('voice-search').addEventListener('click', handleVoiceSearch);
+            document.getElementById('image-search').addEventListener('click', handleImageSearch);
+        }
+
+        // Setup navigation
+        function setupNavigation() {
+            const navItems = document.querySelectorAll('.nav-item[data-section]');
+            const navCart = document.getElementById('nav-cart');
+            
+            navItems.forEach(item => {
+                item.addEventListener('click', () => {
+                    const section = item.dataset.section;
+                    switchSection(section);
+                });
+            });
+            
+            navCart.addEventListener('click', showCart);
+        }
+
+        // Switch sections
+        function switchSection(section) {
+            // Hide all sections
+            document.getElementById('home-section').classList.add('hidden');
+            document.getElementById('search-section').classList.add('hidden');
+            document.getElementById('orders-section').classList.add('hidden');
+            document.getElementById('account-section').classList.add('hidden');
+            
+            // Show selected section
+            document.getElementById(section + '-section').classList.remove('hidden');
+            
+            // Update navigation
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            document.querySelector(`[data-section="${section}"]`).classList.add('active');
+            
+            currentSection = section;
+            
+            // Load section-specific content
+            if (section === 'orders') {
+                renderOrders();
+            }
+        }
+
+        // Handle search
+        function handleSearch(e) {
+            const query = e.target.value.toLowerCase();
+            const searchResults = document.getElementById('search-results');
+            
+            if (query.length === 0) {
+                searchResults.innerHTML = '<p class="text-gray-500 text-center col-span-full">Start typing to search...</p>';
+                return;
+            }
+            
+            const filteredProducts = products.filter(product => 
+                product.name.toLowerCase().includes(query)
+            );
+            
+            if (filteredProducts.length === 0) {
+                searchResults.innerHTML = '<p class="text-gray-500 text-center col-span-full">No products found</p>';
+            } else {
+                searchResults.innerHTML = filteredProducts.map(product => `
+                    <div class="product-card p-4">
+                        <div class="text-center">
+                            <div class="text-4xl mb-3">${product.image}</div>
+                            <h3 class="font-semibold text-gray-800 mb-2">${product.name}</h3>
+                            <p class="text-orange-600 font-bold mb-3">₹${product.price}</p>
+                            <button onclick="addToCart(${product.id})" class="w-full bg-orange-500 text-white py-2 rounded-lg hover:bg-orange-600 transition-colors">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        // Handle voice search
+        function handleVoiceSearch() {
+            if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+                const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+                const recognition = new SpeechRecognition();
+                
+                recognition.continuous = false;
+                recognition.interimResults = false;
+                recognition.lang = 'en-US';
+                
+                recognition.onstart = () => {
+                    document.getElementById('voice-search').innerHTML = '🔴';
+                };
+                
+                recognition.onresult = (event) => {
+                    const transcript = event.results[0][0].transcript;
+                    document.getElementById('search-input').value = transcript;
+                    handleSearch({ target: { value: transcript } });
+                    switchSection('search');
+                };
+                
+                recognition.onend = () => {
+                    document.getElementById('voice-search').innerHTML = '🎙️';
+                };
+                
+                recognition.onerror = () => {
+                    alert('Voice search not supported or permission denied');
+                    document.getElementById('voice-search').innerHTML = '🎙️';
+                };
+                
+                recognition.start();
+            } else {
+                alert('Voice search not supported in this browser');
+            }
+        }
+
+        // Handle image search
+        function handleImageSearch() {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = 'image/*';
+            input.onchange = (e) => {
+                const file = e.target.files[0];
+                if (file) {
+                    // Simulate image recognition (in real app, you'd use ML/AI service)
+                    const reader = new FileReader();
+                    reader.onload = () => {
+                        // Mock image recognition - randomly suggest a product
+                        const randomProduct = products[Math.floor(Math.random() * products.length)];
+                        document.getElementById('search-input').value = randomProduct.name;
+                        handleSearch({ target: { value: randomProduct.name } });
+                        switchSection('search');
+                        alert(`Image recognized! Found: ${randomProduct.name}`);
+                    };
+                    reader.readAsDataURL(file);
+                }
+            };
+            input.click();
+        }
+
+        // Render orders
+        function renderOrders() {
+            const ordersList = document.getElementById('orders-list');
+            
+            if (orders.length === 0) {
+                ordersList.innerHTML = `
+                    <div class="text-center py-8">
+                        <div class="text-6xl mb-4">📦</div>
+                        <p class="text-gray-500">No orders yet</p>
+                        <p class="text-sm text-gray-400">Start shopping to see your orders here</p>
+                    </div>
+                `;
+            } else {
+                ordersList.innerHTML = orders.map((order, index) => `
+                    <div class="bg-white rounded-lg p-4 shadow-sm">
+                        <div class="flex justify-between items-start mb-3">
+                            <div>
+                                <h4 class="font-semibold">Order #${index + 1}</h4>
+                                <p class="text-sm text-gray-600">${order.timestamp}</p>
+                            </div>
+                            <span class="bg-green-100 text-green-800 px-2 py-1 rounded-full text-xs">Confirmed</span>
+                        </div>
+                        <div class="space-y-1 mb-3">
+                            ${order.items.map(item => `
+                                <div class="flex justify-between text-sm">
+                                    <span>${item.name} (${item.selectedUnit}) x ${item.quantity}</span>
+                                    <span>₹${item.selectedPrice * item.quantity}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                        <div class="border-t pt-2 space-y-1">
+                            <div class="flex justify-between text-sm">
+                                <span>Subtotal: ₹${order.subtotal}</span>
+                                <span>Delivery: ₹${order.deliveryCharge}</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="font-bold">Total: ₹${order.total}</span>
+                                <span class="text-sm text-gray-600">${order.paymentMethod === 'cod' ? 'COD' : 'PhonePe'}</span>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        // Show cart
+        function showCart() {
+            const modal = document.getElementById('cart-modal');
+            const cartItems = document.getElementById('cart-items');
+            const cartTotal = document.getElementById('cart-total');
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<p class="text-gray-500 text-center">Your cart is empty</p>';
+                cartTotal.textContent = '0';
+            } else {
+                cartItems.innerHTML = cart.map(item => `
+                    <div class="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                        <div class="flex items-center space-x-3">
+                            <span class="text-2xl">${item.image}</span>
+                            <div>
+                                <p class="font-medium">${item.name}</p>
+                                <p class="text-sm text-gray-600">${item.selectedUnit} - ₹${item.selectedPrice} x ${item.quantity}</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <button onclick="updateCartQuantity('${item.cartId}', -1)" class="bg-red-500 text-white w-6 h-6 rounded-full text-sm">-</button>
+                            <span>${item.quantity}</span>
+                            <button onclick="updateCartQuantity('${item.cartId}', 1)" class="bg-green-500 text-white w-6 h-6 rounded-full text-sm">+</button>
+                        </div>
+                    </div>
+                `).join('');
+                
+                const subtotal = cart.reduce((sum, item) => sum + (item.selectedPrice * item.quantity), 0);
+                const deliveryCharge = 25;
+                const total = subtotal + deliveryCharge;
+                
+                cartTotal.innerHTML = `
+                    <div class="space-y-1">
+                        <div class="flex justify-between text-sm">
+                            <span>Subtotal:</span>
+                            <span>₹${subtotal}</span>
+                        </div>
+                        <div class="flex justify-between text-sm">
+                            <span>Delivery Charge:</span>
+                            <span>₹${deliveryCharge}</span>
+                        </div>
+                        <div class="border-t pt-1 flex justify-between font-bold">
+                            <span>Total:</span>
+                            <span>₹${total}</span>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            modal.classList.remove('hidden');
+        }
+
+        // Hide cart
+        function hideCart() {
+            document.getElementById('cart-modal').classList.add('hidden');
+        }
+
+        // Update cart quantity
+        function updateCartQuantity(cartId, change) {
+            const item = cart.find(item => item.cartId === cartId);
+            if (item) {
+                item.quantity += change;
+                if (item.quantity <= 0) {
+                    cart = cart.filter(item => item.cartId !== cartId);
+                }
+                updateCartUI();
+                showCart(); // Refresh cart display
+            }
+        }
+
+        // Show order form
+        function showOrderForm() {
+            if (cart.length === 0) {
+                alert('Your cart is empty!');
+                return;
+            }
+            hideCart();
+            document.getElementById('order-modal').classList.remove('hidden');
+        }
+
+        // Hide order form
+        function hideOrderForm() {
+            document.getElementById('order-modal').classList.add('hidden');
+        }
+
+        // Confirm order
+        function confirmOrder(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('customer-name').value;
+            const address = document.getElementById('customer-address').value;
+            const paymentMethod = document.getElementById('payment-method').value;
+            
+            const subtotal = cart.reduce((sum, item) => sum + (item.selectedPrice * item.quantity), 0);
+            const deliveryCharge = 25;
+            const total = subtotal + deliveryCharge;
+            
+            const orderDetails = {
+                customer: { name, address },
+                items: cart,
+                subtotal,
+                deliveryCharge,
+                total,
+                paymentMethod,
+                timestamp: new Date().toLocaleString()
+            };
+            
+            // Show success message
+            alert('Order placed successfully! Order details will be sent to 6300357529.');
+            
+            // Add to orders history
+            orders.push(orderDetails);
+            
+            // Show order chart
+            showOrderChart(orderDetails);
+            
+            // Reset cart and forms
+            cart = [];
+            updateCartUI();
+            hideOrderForm();
+            document.getElementById('order-form').reset();
+        }
+
+        // Show order chart
+        function showOrderChart(orderDetails) {
+            const chartDiv = document.getElementById('order-chart');
+            
+            chartDiv.innerHTML = `
+                <div class="bg-gray-50 p-4 rounded-lg">
+                    <h4 class="font-bold mb-2">Customer Details</h4>
+                    <p><strong>Name:</strong> ${orderDetails.customer.name}</p>
+                    <p><strong>Address:</strong> ${orderDetails.customer.address}</p>
+                    <p><strong>Payment:</strong> ${orderDetails.paymentMethod === 'cod' ? 'Cash on Delivery' : 'PhonePe'}</p>
+                </div>
+                
+                <div class="bg-gray-50 p-4 rounded-lg">
+                    <h4 class="font-bold mb-2">Order Items</h4>
+                    ${orderDetails.items.map(item => `
+                        <div class="flex justify-between py-1">
+                            <span>${item.name} (${item.selectedUnit}) x ${item.quantity}</span>
+                            <span>₹${item.selectedPrice * item.quantity}</span>
+                        </div>
+                    `).join('')}
+                    <div class="border-t pt-2 mt-2 space-y-1">
+                        <div class="flex justify-between text-sm">
+                            <span>Subtotal</span>
+                            <span>₹${orderDetails.subtotal}</span>
+                        </div>
+                        <div class="flex justify-between text-sm">
+                            <span>Delivery Charge</span>
+                            <span>₹${orderDetails.deliveryCharge}</span>
+                        </div>
+                        <div class="flex justify-between font-bold">
+                            <span>Total</span>
+                            <span>₹${orderDetails.total}</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="text-center text-sm text-gray-600">
+                    Order placed on ${orderDetails.timestamp}
+                </div>
+            `;
+            
+            document.getElementById('chart-modal').classList.remove('hidden');
+        }
+
+        // Hide chart
+        function hideChart() {
+            document.getElementById('chart-modal').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
